@@ -119,7 +119,10 @@ class Plugin extends BasePlugin
             // site. assetBaseUrl points the widget at that published directory, so
             // it loads its companion files from here too, never a third-party CDN.
             $assetBaseUrl = Craft::$app->assetManager->getPublishedUrl(Widget::distPath(), true);
-            $widgetUrl = $assetBaseUrl . '/js/widget.js';
+            // The third argument appends the file to the published directory URL
+            // and cache-busts it with the file's timestamp, so a plugin update is
+            // not masked by a cached script.
+            $widgetUrl = Craft::$app->assetManager->getPublishedUrl(Widget::distPath(), true, 'js/widget.js');
             $config['assetBaseUrl'] = $assetBaseUrl;
         }
 
