@@ -5,6 +5,16 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Changed
+- The widget now comes from the `daringdesigns/notedis-widget` Composer package
+  instead of a copy bundled in this plugin. In `local` mode the plugin publishes
+  the whole built widget — the script, pinned-comment mode, every language, and
+  the bundled ua-parser and modern-screenshot — and sets `assetBaseUrl` to the
+  published directory, so the widget loads its companion files from your own
+  server and never reaches a third-party CDN. `cdn` mode is unchanged.
+
 ## [1.1.0] - 2026-12-03
 
 ### Changed

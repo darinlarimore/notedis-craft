@@ -11,6 +11,7 @@
 namespace notedis\craftnotedis;
 
 use Craft;
+use Notedis\Widget\Widget;
 use craft\base\Model;
 use craft\base\Plugin as BasePlugin;
 use craft\web\View;
@@ -112,11 +113,14 @@ class Plugin extends BasePlugin
         if ($settings->widgetSource === 'cdn') {
             $widgetUrl = 'https://notedis.com/js/widget.js';
         } else {
-            // Use local bundled version
-            $widgetUrl = Craft::$app->assetManager->getPublishedUrl(
-                '@notedis/craftnotedis/resources/js/widget.js',
-                true
-            );
+            // Publish the whole built widget from the daringdesigns/notedis-widget
+            // package (script, pinned-comment mode, every language, and the
+            // bundled ua-parser and modern-screenshot) and serve it from this
+            // site. assetBaseUrl points the widget at that published directory, so
+            // it loads its companion files from here too, never a third-party CDN.
+            $assetBaseUrl = Craft::$app->assetManager->getPublishedUrl(Widget::distPath(), true);
+            $widgetUrl = $assetBaseUrl . '/js/widget.js';
+            $config['assetBaseUrl'] = $assetBaseUrl;
         }
 
         // Build the script tag
